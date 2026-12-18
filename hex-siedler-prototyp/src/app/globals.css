@@ -862,6 +862,18 @@ button, a { font: inherit; }
   filter: drop-shadow(0 5px 2px rgba(24,47,42,.42));
 }
 .svg-tile .tile-inset { fill: none; stroke: rgba(255,255,255,.28); stroke-width: 5; transform: scale(.965); transform-box: fill-box; transform-origin: center; pointer-events: none; }
+.svg-tile.goldmine-unlocked .tile-inset {
+  stroke: #ffe68b;
+  stroke-width: 5;
+  filter: drop-shadow(0 0 5px #ffca39) drop-shadow(0 0 9px #ffe68b);
+  animation: unlocked-goldmine-pulse 1.7s ease-in-out infinite alternate;
+}
+@keyframes unlocked-goldmine-pulse {
+  to { stroke: #fff4b2; stroke-width: 8; filter: drop-shadow(0 0 8px #ffd54f) drop-shadow(0 0 13px #ffdd74); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .svg-tile.goldmine-unlocked .tile-inset { animation: none; }
+}
 .svg-tile.rolled-tile .tile-inset { stroke: #fff3a3; animation: rolled-field-pulse .75s ease-in-out 4; }
 @keyframes rolled-field-pulse { 50% { stroke: #fff; stroke-width: 10; filter: drop-shadow(0 0 8px #f6c84f) drop-shadow(0 0 14px #fff3a3); } }
 .terrain-art { pointer-events: none; }

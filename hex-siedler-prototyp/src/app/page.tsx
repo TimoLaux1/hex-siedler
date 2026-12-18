@@ -49,6 +49,7 @@ const englishUi: Record<string, string> = {
   "Highscore Board": "Leaderboard", "Siege aller Spieler": "Wins by all players", "Noch keine Siege eingetragen.": "No wins recorded yet.",
   "Deine Rohstoffe": "Your resources", "Spieler": "Players", "Zug beenden": "End turn", "Zuschauer": "Spectator", "Längste Handelsstraße": "Longest trade route",
   "Warte auf Spieler …": "Waiting for player…", "Deine Klaus-Karten": "Your Klaus cards", "Noch keine Handkarten.": "No cards yet.",
+  "Keine Siedlung mehr übrig": "No settlements remaining", "Du hast keine Siedlung mehr übrig.": "You have no settlements remaining.",
   "Muss sofort gespielt werden": "Must be played immediately", "Karte spielen": "Play card", "Ab deinem nächsten Zug spielbar": "Playable from your next turn",
   "Warte auf Mitspieler": "Waiting for players", "Bereit zum Start": "Ready to start", "Kopiert ✓": "Copied ✓", "Link kopieren": "Copy link",
   "Link kopiert ✓": "Link copied ✓", "Einladungslink kopieren": "Copy invitation link", "Spiel starten": "Start game", "Spiel verlassen": "Leave game",
@@ -56,9 +57,9 @@ const englishUi: Record<string, string> = {
   "Du bist am Zug": "It is your turn", "Zeit abgelaufen. Du bist jetzt Zuschauer": "Time is up. You are now a spectator.", "Der aktive Spieler würfelt einmal.": "The active player rolls once.",
   "Handelsangebot": "Trade offer", "Annehmen": "Accept", "Ablehnen": "Decline", "Angebot zurückziehen": "Withdraw offer", "Würfeln": "Roll dice",
   "Welcher Mitspieler verliert einen Siegpunkt?": "Which player loses one victory point?", "Welchen Rohstoff soll Klaus einsammeln?": "Which resource should Klaus collect?",
-  "Wähle auf dem Spielfeld das neue Ritterfeld.": "Choose the knight's new tile on the board.", "Von welchem betroffenen Spieler soll ein zufälliger Rohstoff gezogen werden?": "Which affected player should lose a random resource?",
+  "Wähle auf dem Spielfeld das neue Klausfeld.": "Choose Klaus’s new tile on the board.", "Von welchem betroffenen Spieler soll ein zufälliger Rohstoff gezogen werden?": "Which affected player should lose a random resource?",
   "Von welchem betroffenen Spieler möchtest du einen zufälligen Rohstoff ziehen?": "Which affected player do you want to take a random resource from?", "An diesem Feld ist kein Mitspieler betroffen.": "No other player is affected by this tile.",
-  "Ritter hier setzen": "Place knight here", "Anderes Feld": "Different tile", "Wähle auf dem Spielfeld eine deiner Straßen zum Zerstören.": "Choose one of your roads to destroy on the board.",
+  "Klaus hier setzen": "Place Klaus here", "Anderes Feld": "Different tile", "Wähle auf dem Spielfeld eine deiner Straßen zum Zerstören.": "Choose one of your roads to destroy on the board.",
   "Wähle einen freien, direkt an dein Straßennetz angeschlossenen Knoten. Die normalen Baukosten werden abgezogen.": "Choose a free intersection directly connected to your road network. The normal building cost applies.",
   "Abbrechen": "Cancel", "Rohstoffe wurden verteilt. Du kannst mehrere Aktionen ausführen.": "Resources have been distributed. You may perform several actions.",
   "Straße": "Road", "Siedlung": "Settlement", "Stadt": "City", "Goldmine": "Gold mine", "Klaus rufen": "Call Klaus", "Handeln": "Trade",
@@ -69,7 +70,7 @@ const englishUi: Record<string, string> = {
   "Goldmine fördert": "Gold mine produces", "Die 7 aktiviert deine Goldmine. Wähle einen beliebigen Rohstoff.": "The 7 activates your gold mine. Choose any resource.",
   "Goldmine für alle freigeschaltet": "Gold mine unlocked for everyone", "Die Goldmine wurde für alle Spieler freigeschaltet. Eigene Siedlungen, die an eine Wüste grenzen, können zur Goldmine ausgebaut werden. Die Würfelzahl 7 gibt dem Besitzer der Goldmine einen beliebigen Rohstoff.": "The gold mine has been unlocked for all players. Your own settlements bordering a desert can be upgraded to a gold mine. A roll of 7 gives the gold mine's owner one resource of their choice.",
   "Kosten": "Cost", "Verstanden": "Got it", "Fisch": "Fish", "Gebirge": "Mountains", "Weide": "Pasture", "Feld": "Fields", "Wald": "Forest", "Wüste": "Desert",
-  "Enttäuschter Klaus": "Disappointed Klaus", "Ein Mitspieler verliert 1 Siegpunkt.": "Another player loses 1 victory point.", "Böser Klaus": "Angry Klaus", "Versetzt den Räuber und erhält einen Ritter.": "Moves the robber and gains one knight.",
+  "Enttäuschter Klaus": "Disappointed Klaus", "Ein Mitspieler verliert 1 Siegpunkt.": "Another player loses 1 victory point.", "Böser Klaus": "Angry Klaus", "Versetzt den Räuber und erhält einen Klaus.": "Moves the robber and gains one Klaus.",
   "Stolzer Klaus": "Proud Klaus", "Wählt einen Rohstoff und erhält alle Rohstoffe dieser Art von den Mitspielern.": "Choose a resource and receive all resources of that type from the other players.", "Blöder Klaus": "Silly Klaus", "Zerstört sofort eine eigene Straße.": "Immediately destroys one of your own roads.",
   "Sneaky Klaus": "Sneaky Klaus", "Erlaubt eine Siedlung mit nur einer Straße Abstand.": "Allows a settlement only one road away.",
   "Wüster Klaus": "Desert Klaus", "Verwandelt ein unbebautes Rohstoff- oder Fischfeld dauerhaft in eine Wüste.": "Permanently turns an undeveloped resource or fish tile into desert.",
@@ -97,7 +98,7 @@ function translateUiText(raw: string) {
       [/^(.*) baut eine Stadt\.$/, (_, name) => `${name} builds a city.`],
       [/^(.*) baut eine Goldmine\.$/, (_, name) => `${name} builds a gold mine.`],
       [/^(.*) ruft Klaus\.$/, (_, name) => `${name} calls Klaus.`],
-      [/^(.*) versetzt den Ritter\.$/, (_, name) => `${name} moves the knight.`],
+      [/^(.*) versetzt Klaus\.$/, (_, name) => `${name} moves Klaus.`],
       [/^(.*) beendet den Zug\.$/, (_, name) => `${name} ends their turn.`],
       [/^(.*) wählt einen Goldminen-Rohstoff\.$/, (_, name) => `${name} chooses a gold-mine resource.`],
       [/^(.*) handelt mit dem Vorrat\.$/, (_, name) => `${name} trades with the supply.`],
@@ -107,7 +108,7 @@ function translateUiText(raw: string) {
       [/^(.*) gibt einen Rohstoff ab\.$/, (_, name) => `${name} discards a resource.`],
       [/^(.*) spielt „(.+)“\.$/, (_, name, card) => `${name} plays “${englishUi[card] ?? card}”.`],
       [/^(.*) gewinnt das Spiel!$/, (_, name) => `${name} wins the game!`],
-      [/^(.*) übernimmt die Größte Rittermacht!$/, (_, name) => `${name} claims the Largest Army!`],
+      [/^(.*) übernimmt die Größte Klausmacht!$/, (_, name) => `${name} claims the Largest Klaus force!`],
       [/^Teile den Code (.+) oder den Einladungslink · Ziel: (\d+) Siegpunkte\.$/, (_, code, points) => `Share code ${code} or the invitation link · Target: ${points} victory points.`],
       [/^Das Ziel von (\d+) Siegpunkten wurde erreicht\.$/, (_, points) => `The target of ${points} victory points has been reached.`],
       [/^Noch (\d+) Rohstoffe?$/, (_, n) => `${n} resources remaining?`],
@@ -130,7 +131,7 @@ function LanguageSwitcher({ language, onChange }: { language: Language; onChange
 
 const klausCards: Record<KlausKind, { title: string; face: string; description: string; tone: string }> = {
   disappointed: { title: "Enttäuschter Klaus", face: "😞", description: "Ein Mitspieler verliert 1 Siegpunkt.", tone: "blue" },
-  angry: { title: "Böser Klaus", face: "😠", description: "Versetzt den Räuber und erhält einen Ritter.", tone: "red" },
+  angry: { title: "Böser Klaus", face: "😠", description: "Versetzt den Räuber und erhält einen Klaus.", tone: "red" },
   proud: { title: "Stolzer Klaus", face: "😌", description: "Wählt einen Rohstoff und erhält alle Rohstoffe dieser Art von den Mitspielern.", tone: "gold" },
   stupid: { title: "Blöder Klaus", face: "🤪", description: "Zerstört sofort eine eigene Straße.", tone: "violet" },
   sneaky: { title: "Sneaky Klaus", face: "🥸", description: "Erlaubt eine Siedlung mit nur einer Straße Abstand.", tone: "green" },
@@ -652,9 +653,9 @@ function IntroTerrainMiniatures({ visibleTerrain, visibleFish }: { visibleTerrai
   </div>;
 }
 
-type FullBoardProps = { room?: Room | null; fishTiles?: FishTile[]; previewTiles?: BoardTile[]; cinematic?: boolean; myIndex?: number; buildMode?: BuildMode; klausMode?: KlausMapMode; robberPreviewTile?: number | null; isActiveTurn?: boolean; onVertex?: (vertex: Vertex) => void; onEdge?: (edge: Edge) => void; onKlausVertex?: (vertex: Vertex) => void; onKlausEdge?: (edge: Edge) => void; onKlausTile?: (tile: number) => void };
+type FullBoardProps = { room?: Room | null; fishTiles?: FishTile[]; previewTiles?: BoardTile[]; cinematic?: boolean; goldmineUnlocked?: boolean; myIndex?: number; buildMode?: BuildMode; klausMode?: KlausMapMode; robberPreviewTile?: number | null; isActiveTurn?: boolean; onVertex?: (vertex: Vertex) => void; onEdge?: (edge: Edge) => void; onKlausVertex?: (vertex: Vertex) => void; onKlausEdge?: (edge: Edge) => void; onKlausTile?: (tile: number) => void };
 
-const FullBoard = memo(function FullBoard({ room, fishTiles, previewTiles, cinematic = false, myIndex, buildMode, klausMode, robberPreviewTile, isActiveTurn, onVertex, onEdge, onKlausVertex, onKlausEdge, onKlausTile }: FullBoardProps) {
+const FullBoard = memo(function FullBoard({ room, fishTiles, previewTiles, cinematic = false, goldmineUnlocked = false, myIndex, buildMode, klausMode, robberPreviewTile, isActiveTurn, onVertex, onEdge, onKlausVertex, onKlausEdge, onKlausTile }: FullBoardProps) {
   const state = room?.state;
   const visibleFish = fishTiles ?? room?.fish_tiles ?? [];
   const visibleTerrain = room?.board_tiles ?? previewTiles ?? terrain;
@@ -750,7 +751,7 @@ const FullBoard = memo(function FullBoard({ room, fishTiles, previewTiles, cinem
           const tileIndex = terrain.length + fish.slot;
           const produces = !fish.desert && rolledNumber === fish.number && tileProduces(tileIndex);
           const tileClass = fish.desert ? "desert" : "fish";
-          return <g key={`fish-${fish.slot}-roll-${rollCount}`} className={`svg-tile ${tileClass} ${produces ? "rolled-tile" : ""}`}>
+          return <g key={`fish-${fish.slot}-roll-${rollCount}`} className={`svg-tile ${tileClass} ${produces ? "rolled-tile" : ""} ${goldmineUnlocked && fish.desert ? "goldmine-unlocked" : ""}`}>
             <polygon points={points} fill={`url(#${tileClass}-fill)`} />
             <polygon className="tile-inset" points={points} />
             {fish.desert ? <TerrainArtwork type="desert" x={x} y={y} /> : <FishArtwork x={x} y={y} />}
@@ -764,7 +765,7 @@ const FullBoard = memo(function FullBoard({ room, fishTiles, previewTiles, cinem
           const { name, className, number } = tile;
           const points = hexPoints(x, y);
           const produces = number > 0 && rolledNumber === number && tileProduces(index);
-          return <g key={`${name}-${index}-roll-${rollCount}`} className={`svg-tile ${className} ${produces ? "rolled-tile" : ""}`}>
+          return <g key={`${name}-${index}-roll-${rollCount}`} className={`svg-tile ${className} ${produces ? "rolled-tile" : ""} ${goldmineUnlocked && className === "desert" ? "goldmine-unlocked" : ""}`}>
             <polygon points={points} fill={`url(#${className}-fill)`} />
             <polygon className="tile-inset" points={points} />
             <TerrainArtwork type={className} x={x} y={y} />
@@ -824,6 +825,7 @@ const FullBoard = memo(function FullBoard({ room, fishTiles, previewTiles, cinem
   previous.fishTiles === next.fishTiles &&
   previous.previewTiles === next.previewTiles &&
   previous.cinematic === next.cinematic &&
+  previous.goldmineUnlocked === next.goldmineUnlocked &&
   previous.myIndex === next.myIndex &&
   previous.buildMode === next.buildMode &&
   previous.klausMode === next.klausMode &&
@@ -1150,7 +1152,8 @@ export default function Home() {
   const mySettlementsRemaining = Math.max(0, mySettlementLimit + mySettlementBonus - mySettlementsBuilt);
   const myCitiesRemaining = Math.max(0, myCityLimit - myCitiesBuilt);
   const canBuildRoad = myRoadsRemaining > 0 && myResources.wood >= 1 && myResources.brick >= 1;
-  const canBuildSettlement = mySettlementsRemaining > 0 && myResources.wood >= 1 && myResources.brick >= 1 && myResources.wool >= 1 && myResources.grain >= 1;
+  const canPlaySneaky = mySettlementsRemaining > 0;
+  const canBuildSettlement = canPlaySneaky && myResources.wood >= 1 && myResources.brick >= 1 && myResources.wool >= 1 && myResources.grain >= 1;
   const canBuildCity = myCitiesRemaining > 0 && myResources.ore >= 3 && myResources.grain >= 2;
   const goldmineUnlockThreshold = (room?.victory_target ?? 10) <= 10 ? 5 : 8;
   const goldmineUnlocked = Boolean(room?.state?.goldmine_unlocked) || players.some((player) => (player.victory_points ?? 0) >= goldmineUnlockThreshold);
@@ -1166,7 +1169,7 @@ export default function Home() {
     : activeCard?.card_type === "stupid"
       ? "destroy_road"
       : activeCard?.card_type === "sneaky"
-        ? "sneaky"
+        ? canPlaySneaky ? "sneaky" : null
         : activeCard?.card_type === "desert"
           ? "desert"
         : null;
@@ -2423,6 +2426,11 @@ export default function Home() {
   async function playKlausCard(payload: Record<string, unknown>, cardOverride?: KlausCard) {
     const cardToPlay = cardOverride ?? activeCard;
     if (!supabase || !room || !cardToPlay || !isMyTurn) return;
+    if (cardToPlay.card_type === "sneaky" && !canPlaySneaky) {
+      setSelectedCard(null);
+      setError("Du hast keine Siedlung mehr übrig.");
+      return;
+    }
     setBusy(true); setError("");
     const playedCard = cardToPlay;
     const { data, error: cardError } = await supabase.rpc("play_klaus_card", { p_game_id: room.id, p_card_id: cardToPlay.id, p_payload: payload });
@@ -2448,6 +2456,10 @@ export default function Home() {
   }
 
   function chooseKlausCard(card: KlausCard) {
+    if (card.card_type === "sneaky" && !canPlaySneaky) {
+      setError("Du hast keine Siedlung mehr übrig.");
+      return;
+    }
     setBuildMode(null);
     setSelectedRobberTile(null);
     if (card.card_type === "rich") {
@@ -2624,7 +2636,7 @@ export default function Home() {
         <div className="online-sidebar">
         <div className="game-command-stack sidebar-command-stack">
           <div className="brand"><span className="brand-mark">⬡</span> NEW KATAN</div>
-          <div className={`game-activity activity-${displayedActivity.kind}`} aria-live="polite"><span aria-hidden="true" /><strong>{displayedActivity.message}</strong></div>
+          <div className={`game-activity activity-${displayedActivity.kind}`} aria-live="polite"><span aria-hidden="true" /><strong>{displayedActivity.message.replace(/ versetzt den Ritter\.$/, " versetzt Klaus.").replace(/Größte Rittermacht!$/, "Größte Klausmacht!")}</strong></div>
           {room.status === "playing" && (
             <button
               type="button"
@@ -2650,7 +2662,7 @@ export default function Home() {
               <span style={{ background: colors[player.player_index] }}>{player.player_name.slice(0, 1).toUpperCase()}</span>
               <strong>{player.player_name}{player.is_bot ? " 🤖" : player.user_id === userId ? " (Du)" : ""}</strong>
               {room.status === "waiting" && player.is_bot && isHost && <button className="remove-bot-button" type="button" onClick={() => void removeBot(player.player_index)} disabled={busy} aria-label={`${player.player_name} entfernen`}>×</button>}
-              <small>{room.status === "waiting" ? player.player_index + 1 : <>{player.victory_points ?? 2} SP · 🛣 {calculateLongestRoad(player.player_index, room.state?.roads ?? [], room.state?.settlements ?? [])} · ♞ {player.knight_points ?? 0} · 🂠 {cardCounts[player.player_index] ?? 0} · <span className={`player-resource-count ${(resourceCounts[player.player_index] ?? 0) >= 8 ? "danger" : ""}`}>{resourceCounts[player.player_index] ?? 0}</span> · {eliminatedPlayers.includes(player.player_index) ? <span className="player-out">Zuschauer</span> : player.is_bot ? <>⏱ ∞</> : <>⏱ {formatClock(playerSeconds(player.player_index))}</>}{room.state?.longest_road_holder === player.player_index ? <span className="road-vp"> · Längste Handelsstraße (+2 SP)</span> : null}{room.state?.largest_army_holder === player.player_index ? <span className="army-vp"> · Größte Rittermacht (+2 SP)</span> : null}</>}</small>
+              <small>{room.status === "waiting" ? player.player_index + 1 : <>{player.victory_points ?? 2} SP · 🛣 {calculateLongestRoad(player.player_index, room.state?.roads ?? [], room.state?.settlements ?? [])} · ♞ {player.knight_points ?? 0} · 🂠 {cardCounts[player.player_index] ?? 0} · <span className={`player-resource-count ${(resourceCounts[player.player_index] ?? 0) >= 8 ? "danger" : ""}`}>{resourceCounts[player.player_index] ?? 0}</span> · {eliminatedPlayers.includes(player.player_index) ? <span className="player-out">Zuschauer</span> : player.is_bot ? <>⏱ ∞</> : <>⏱ {formatClock(playerSeconds(player.player_index))}</>}{room.state?.longest_road_holder === player.player_index ? <span className="road-vp"> · Längste Handelsstraße (+2 SP)</span> : null}{room.state?.largest_army_holder === player.player_index ? <span className="army-vp"> · Größte Klausmacht (+2 SP)</span> : null}</>}</small>
             </div>
           ))}
           {room.status === "waiting" && Array.from({ length: 4 - players.length }).map((_, index) => isHost && botCount < 2
@@ -2712,10 +2724,10 @@ export default function Home() {
                     <KlausCardView kind={activeCard.card_type} compact />
                     {activeCard.card_type === "disappointed" && <><span>Welcher Mitspieler verliert einen Siegpunkt?</span><div className="choice-grid">{otherPlayers.map((player) => <button key={player.player_index} onClick={() => void playKlausCard({ target_player: player.player_index })}>{player.player_name}</button>)}</div></>}
                     {activeCard.card_type === "proud" && <><span>Welchen Rohstoff soll Klaus einsammeln?</span><div className="choice-grid resources-choice">{resourceCards.map((resource) => <button key={resource.key} onClick={() => void playKlausCard({ resource: resource.key })}><ResourceIcon kind={resource.key} />{resource.label}</button>)}</div></>}
-                    {activeCard.card_type === "angry" && selectedRobberTile === null && <span>Wähle auf dem Spielfeld das neue Ritterfeld.</span>}
-                    {activeCard.card_type === "angry" && selectedRobberTile !== null && <><span>{robberVictims.length ? "Von welchem betroffenen Spieler soll ein zufälliger Rohstoff gezogen werden?" : "An diesem Feld ist kein Mitspieler betroffen."}</span><div className="choice-grid">{robberVictims.map((player) => <button key={player.player_index} onClick={() => void playKlausCard({ tile: selectedRobberTile, target_player: player.player_index })}>{player.player_name}</button>)}{robberVictims.length === 0 && <button onClick={() => void playKlausCard({ tile: selectedRobberTile })}>Ritter hier setzen</button>}<button onClick={() => setSelectedRobberTile(null)}>Anderes Feld</button></div></>}
+                    {activeCard.card_type === "angry" && selectedRobberTile === null && <span>Wähle auf dem Spielfeld das neue Klausfeld.</span>}
+                    {activeCard.card_type === "angry" && selectedRobberTile !== null && <><span>{robberVictims.length ? "Von welchem betroffenen Spieler soll ein zufälliger Rohstoff gezogen werden?" : "An diesem Feld ist kein Mitspieler betroffen."}</span><div className="choice-grid">{robberVictims.map((player) => <button key={player.player_index} onClick={() => void playKlausCard({ tile: selectedRobberTile, target_player: player.player_index })}>{player.player_name}</button>)}{robberVictims.length === 0 && <button onClick={() => void playKlausCard({ tile: selectedRobberTile })}>Klaus hier setzen</button>}<button onClick={() => setSelectedRobberTile(null)}>Anderes Feld</button></div></>}
                     {activeCard.card_type === "stupid" && <span>Wähle auf dem Spielfeld eine deiner Straßen zum Zerstören.</span>}
-                    {activeCard.card_type === "sneaky" && <span>Wähle einen freien, direkt an dein Straßennetz angeschlossenen Knoten. Die normalen Baukosten werden abgezogen.</span>}
+                    {activeCard.card_type === "sneaky" && <span>{canPlaySneaky ? "Wähle einen freien, direkt an dein Straßennetz angeschlossenen Knoten. Die normalen Baukosten werden abgezogen." : "Keine Siedlung mehr übrig"}</span>}
                     {activeCard.card_type === "desert" && <span>Wähle ein Rohstoff- oder Fischfeld, an dem noch niemand gebaut hat.</span>}
                     {activeCard.card_type === "rich" && <button onClick={() => void playKlausCard({})}>Vorrat dauerhaft erweitern</button>}
                     {!activeCard.must_play && <button className="cancel-card" onClick={() => { setSelectedCard(null); setSelectedRobberTile(null); }}>Abbrechen</button>}
@@ -2778,9 +2790,10 @@ export default function Home() {
                 {myCards.map((card) => {
                   const playableThisTurn = card.must_play || card.bought_round === undefined || card.bought_round < (room.state?.round ?? 1);
                   const playableInCurrentPhase = room.state?.phase === "build" || (room.state?.phase === "turn" && card.card_type === "angry");
-                  return <button key={card.id} className={card.must_play ? "must-play" : ""} onClick={() => chooseKlausCard(card)} disabled={!isMyTurn || !playableInCurrentPhase || Boolean(room.state?.card_event) || !playableThisTurn}>
+                  const reserveBlocked = card.card_type === "sneaky" && !canPlaySneaky;
+                  return <button key={card.id} className={card.must_play ? "must-play" : ""} onClick={() => chooseKlausCard(card)} disabled={!isMyTurn || !playableInCurrentPhase || Boolean(room.state?.card_event) || !playableThisTurn || reserveBlocked}>
                   <KlausCardView kind={card.card_type} compact />
-                  <span>{card.must_play ? "Muss sofort gespielt werden" : playableThisTurn ? "Karte spielen" : "Ab deinem nächsten Zug spielbar"}</span>
+                  <span>{reserveBlocked ? "Keine Siedlung mehr übrig" : card.must_play ? "Muss sofort gespielt werden" : playableThisTurn ? "Karte spielen" : "Ab deinem nächsten Zug spielbar"}</span>
                 </button>;})}
               </div>
             )}
@@ -2815,6 +2828,7 @@ export default function Home() {
           <JumpingFishLayer />
           <BoardFit><FullBoard
             room={room}
+            goldmineUnlocked={goldmineUnlocked}
             myIndex={me?.player_index}
             buildMode={buildMode}
             klausMode={klausMode}
@@ -2828,7 +2842,7 @@ export default function Home() {
           /></BoardFit>
           <div className="board-awards" aria-live="polite">
             {showLongestRoadAward && longestRoadHolder && <div className="longest-road-badge">🛣 Längste Handelsstraße: <strong>{longestRoadHolder.player_name}</strong> · {room.state?.longest_road_length ?? 5} Straßen · +2 SP</div>}
-            {showLargestArmyAward && largestArmyHolder && <div className="largest-army-badge">♞ Größte Rittermacht: <strong>{largestArmyHolder.player_name}</strong> · {room.state?.largest_army_size ?? largestArmyHolder.knight_points ?? 3} Ritter · +2 SP</div>}
+            {showLargestArmyAward && largestArmyHolder && <div className="largest-army-badge">♞ Größte Klausmacht: <strong>{largestArmyHolder.player_name}</strong> · {room.state?.largest_army_size ?? largestArmyHolder.knight_points ?? 3} Klaus · +2 SP</div>}
           </div>
         </section>
       </section>
